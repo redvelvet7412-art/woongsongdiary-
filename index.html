@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌟 웅송즈 교환일기</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --woong: #87CEEB;
+  --woong-light: #C5E8F7;
+  --woong-pale: #EEF7FC;
+  --woong-deep: #2196A6;
+  --song: #FFADC6;
+  --song-light: #FFD6E5;
+  --song-pale: #FFF0F5;
+  --song-deep: #C2185B;
+  --star-yellow: #FFF9C4;
+  --star-gold: #FFD54F;
+  --cream: #FFFDF9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nanum Gothic', sans-serif;
+  background: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ✨ BG */
+.bg-wrap {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.bg-gradient {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 20%, #FFD6E588 0%, transparent 35%),
+    radial-gradient(ellipse at 85% 15%, #C5E8F788 0%, transparent 35%),
+    radial-gradient(ellipse at 50% 85%, #FFF9C488 0%, transparent 40%),
+    #FFFDF9;
+}
+.star-float {
+  position: absolute;
+  animation: floatStar linear infinite;
+  opacity: 0;
+  font-style: normal;
+  line-height: 1;
+  pointer-events: none;
+}
+@keyframes floatStar {
+  0%   { transform: translateY(105vh) rotate(0deg) scale(0.8); opacity: 0; }
+  8%   { opacity: 0.45; }
+  92%  { opacity: 0.45; }
+  100% { transform: translateY(-8vh) rotate(360deg) scale(1); opacity: 0; }
+}
+
+/* cloud deco */
+.cloud {
+  position: absolute;
+  border-radius: 50px;
+  background: white;
+  opacity: 0.35;
+  animation: driftCloud linear infinite;
+}
+@keyframes driftCloud {
+  0%   { transform: translateX(-120px); opacity: 0; }
+  5%   { opacity: 0.35; }
+  95%  { opacity: 0.35; }
+  100% { transform: translateX(calc(100vw + 120px)); opacity: 0; }
+}
+
+.app { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 1rem 3rem; }
+
+/* ---- HEADER ---- */
+.header {
+  text-align: center;
+  padding: 2.2rem 1rem 1.2rem;
+}
+.header-stars {
+  display: flex; justify-content: center; align-items: center; gap: 10px;
+  margin-bottom: 10px;
+}
+.h-star {
+  animation: twinkle 2.4s ease-in-out infinite;
+  display: inline-block; line-height: 1;
+}
+.h-star:nth-child(2) { animation-delay: 0.6s; font-size: 0.9em; }
+.h-star:nth-child(4) { animation-delay: 1.2s; font-size: 0.9em; }
+@keyframes twinkle {
+  0%,100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50%      { opacity: 0.4; transform: scale(0.75) rotate(15deg); }
+}
+.header h1 {
+  font-family: 'Gaegu', cursive;
+  font-size: 2rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--woong-deep) 0%, #e75480 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; letter-spacing: 2px;
+}
+.header-sub { font-size: 0.82rem; color: #c0aab5; margin-top: 5px; letter-spacing: 1px; }
+
+/* role bar */
+.role-bar { display: flex; gap: 12px; justify-content: center; margin: 1rem 0 1.4rem; }
+.role-btn {
+  padding: 9px 24px; border-radius: 22px;
+  border: 2px solid; font-family: 'Gaegu', cursive;
+  font-size: 1rem; cursor: pointer; transition: all 0.2s;
+  background: white; letter-spacing: 0.5px;
+}
+.role-btn.woong { border-color: var(--woong); color: var(--woong-deep); }
+.role-btn.woong.active { background: var(--woong-light); box-shadow: 0 2px 12px #87CEEB55; }
+.role-btn.song  { border-color: var(--song); color: var(--song-deep); }
+.role-btn.song.active  { background: var(--song-light);  box-shadow: 0 2px 12px #FFADC655; }
+
+/* tabs */
+.tabs { display: flex; gap: 6px; justify-content: center; margin-bottom: 1.4rem; flex-wrap: wrap; }
+.tab-btn {
+  padding: 6px 18px; border-radius: 22px;
+  border: 1.5px solid #e8dce6; background: white;
+  font-family: 'Nanum Gothic', sans-serif; font-size: 0.82rem;
+  cursor: pointer; transition: all 0.2s; color: #b0909a;
+}
+.tab-btn.active {
+  border-color: var(--song); background: var(--song-pale);
+  color: var(--song-deep); font-weight: 700;
+}
+
+/* dday bar */
+.dday-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 1.4rem; }
+.dday-card {
+  background: white; border-radius: 16px;
+  border: 1.5px solid; padding: 10px 18px; text-align: center; min-width: 110px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.dday-card.meet { border-color: var(--star-gold); background: #FFFDE7; }
+.dday-card.normal { border-color: var(--song-light); }
+.dday-num { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+.dday-card.meet .dday-num { color: #E9A800; }
+.dday-card.normal .dday-num { color: var(--song-deep); }
+.dday-label { font-size: 0.7rem; color: #c0aab5; margin-top: 3px; }
+
+/* columns */
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.col {
+  border-radius: 22px; border: 2px solid; padding: 1.2rem;
+  background: white; box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+}
+.col.woong-col { border-color: var(--woong); }
+.col.song-col  { border-color: var(--song);  }
+.col-header {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1.5px dashed;
+}
+.woong-col .col-header { border-color: var(--woong-light); }
+.song-col  .col-header { border-color: var(--song-light); }
+.col-title { font-family: 'Gaegu', cursive; font-size: 1.15rem; }
+.woong-col .col-title { color: var(--woong-deep); }
+.song-col  .col-title { color: var(--song-deep); }
+.col-badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; margin-left: auto; }
+.woong-col .col-badge { background: var(--woong-pale); color: var(--woong-deep); }
+.song-col  .col-badge { background: var(--song-pale); color: var(--song-deep); }
+
+/* entries */
+.diary-entry {
+  border-radius: 14px; border: 1.5px solid;
+  padding: 10px 12px; margin-bottom: 8px;
+}
+.woong-col .diary-entry { border-color: var(--woong-light); background: var(--woong-pale); }
+.song-col  .diary-entry { border-color: var(--song-light);  background: var(--song-pale);  }
+.entry-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+.entry-date { font-size: 0.73rem; color: #c0b0b8; }
+.entry-mood-badge { font-size: 1.15rem; }
+.entry-text { font-size: 0.88rem; color: #555; line-height: 1.65; }
+.entry-praise {
+  font-size: 0.8rem; margin-top: 7px; padding: 5px 9px; border-radius: 9px;
+  display: flex; gap: 5px; align-items: flex-start;
+}
+.woong-col .entry-praise { background: var(--woong-light); color: var(--woong-deep); }
+.song-col  .entry-praise { background: var(--song-light);  color: var(--song-deep);  }
+.entry-song { font-size: 0.76rem; color: #c0b0b8; margin-top: 5px; display: flex; align-items: center; gap: 4px; }
+.locked-entry {
+  border-radius: 14px; border: 1.5px dashed;
+  padding: 18px; margin-bottom: 8px; text-align: center;
+  color: #d0c8cc; font-size: 0.85rem;
+}
+.woong-col .locked-entry { border-color: var(--woong-light); }
+.song-col  .locked-entry { border-color: var(--song-light); }
+
+/* write */
+.write-btn {
+  width: 100%; padding: 9px; border-radius: 12px; border: 2px dashed;
+  font-family: 'Gaegu', cursive; font-size: 0.95rem; cursor: pointer;
+  background: transparent; transition: all 0.2s; margin-top: 4px;
+}
+.woong-col .write-btn { border-color: var(--woong); color: var(--woong-deep); }
+.woong-col .write-btn:hover { background: var(--woong-pale); }
+.song-col  .write-btn { border-color: var(--song); color: var(--song-deep); }
+.song-col  .write-btn:hover { background: var(--song-pale); }
+.write-form {
+  border-radius: 16px; border: 1.5px solid; padding: 13px; margin-top: 8px;
+}
+.woong-col .write-form { border-color: var(--woong); background: var(--woong-pale); }
+.song-col  .write-form { border-color: var(--song);  background: var(--song-pale);  }
+.write-form textarea,
+.write-form input[type=text] {
+  width: 100%; border: 1.5px solid #e8dce6; border-radius: 10px;
+  padding: 8px 10px; font-family: 'Nanum Gothic', sans-serif; font-size: 0.88rem;
+  background: white; color: #555; resize: none;
+}
+.write-form textarea { min-height: 80px; }
+.write-form input[type=text] { margin-top: 6px; }
+.form-label { font-size: 0.76rem; color: #b0a0aa; display: block; margin: 9px 0 4px; }
+
+.form-actions { display: flex; gap: 8px; margin-top: 10px; }
+.btn-save {
+  flex: 1; padding: 8px; border-radius: 10px; border: none;
+  font-family: 'Nanum Gothic', sans-serif; font-size: 0.88rem;
+  cursor: pointer; font-weight: 700; letter-spacing: 0.3px;
+}
+.woong-col .btn-save { background: var(--woong); color: white; }
+.song-col  .btn-save { background: var(--song);  color: white; }
+.btn-cancel {
+  padding: 8px 14px; border-radius: 10px; border: 1.5px solid #e8dce6;
+  background: white; font-family: 'Nanum Gothic', sans-serif;
+  font-size: 0.88rem; cursor: pointer; color: #b0a0aa;
+}
+
+/* section line */
+.section-line {
+  text-align: center; font-size: 0.76rem; color: #d8ccd4;
+  margin: 14px 0 8px; display: flex; align-items: center; gap: 8px;
+}
+.section-line::before, .section-line::after { content: ''; flex: 1; height: 1px; background: #ede4ea; }
+
+/* photos */
+.photo-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.photo-thumb-small {
+  width: 58px; height: 58px; border-radius: 10px; object-fit: cover;
+  border: 2px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.add-photo-btn {
+  width: 58px; height: 58px; border-radius: 10px; border: 2px dashed;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; background: white; font-size: 1.3rem; transition: all 0.2s;
+}
+.woong-col .add-photo-btn { border-color: var(--woong); color: var(--woong); }
+.song-col  .add-photo-btn { border-color: var(--song);  color: var(--song);  }
+.photo-input { display: none; }
+
+/* secret */
+.secret-section {
+  margin-top: 14px; border-radius: 14px; border: 2px dashed; padding: 12px;
+}
+.woong-col .secret-section { border-color: var(--woong-light); background: var(--woong-pale); }
+.song-col  .secret-section { border-color: var(--song-light);  background: var(--song-pale);  }
+.secret-title { font-family: 'Gaegu', cursive; font-size: 0.98rem; display: flex; align-items: center; gap: 6px; }
+.woong-col .secret-title { color: var(--woong-deep); }
+.song-col  .secret-title { color: var(--song-deep); }
+.secret-locked-msg { text-align: center; color: #d0c8cc; padding: 12px 0; font-size: 0.82rem; }
+.secret-open-text {
+  font-size: 0.88rem; color: #666; line-height: 1.65;
+  margin-top: 8px; padding: 8px 10px; background: white;
+  border-radius: 10px; border: 1px solid #ede4ea;
+}
+.secret-toggle-btn {
+  margin-top: 8px; width: 100%; padding: 8px; border-radius: 10px;
+  border: 1.5px solid #e8dce6; font-family: 'Nanum Gothic', sans-serif; font-size: 0.82rem;
+  cursor: pointer; background: white; color: #9f7f8d; font-weight: 700;
+}
+.secret-toggle-btn:hover { background: #fff7fb; }
+.secret-guide {
+  text-align: center; color: #b99aaa; padding: 12px 8px; font-size: 0.82rem;
+  background: white; border-radius: 10px; border: 1px solid #ede4ea; margin-top: 8px;
+}
+.secret-textarea {
+  width: 100%; border: 1.5px solid #e8dce6; border-radius: 10px; padding: 8px;
+  font-family: 'Nanum Gothic', sans-serif; font-size: 0.88rem; background: white;
+  color: #555; resize: none; min-height: 70px; margin-top: 8px;
+}
+
+/* meet diary */
+.meet-diary {
+  background: #FFFDE7; border: 2px solid #FFE082; border-radius: 18px;
+  padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 12px #FFD54F22;
+}
+.meet-diary-title { font-family: 'Gaegu', cursive; font-size: 1.05rem; color: #E9A800; margin-bottom: 10px; }
+.meet-diary textarea {
+  width: 100%; border: 1.5px solid #ffe082; border-radius: 10px;
+  padding: 8px; font-family: 'Nanum Gothic', sans-serif; font-size: 0.88rem;
+  background: white; resize: none; min-height: 58px; margin-bottom: 6px; color: #555;
+}
+.btn-meet-save {
+  padding: 6px 16px; background: #FFD54F; color: #5D4037; border: none;
+  border-radius: 10px; font-family: 'Nanum Gothic', sans-serif;
+  font-size: 0.82rem; font-weight: 700; cursor: pointer;
+}
+
+/* dday tab */
+.meet-dday-section {
+  background: #FFFDE7; border: 2px solid #FFE082; border-radius: 16px;
+  padding: 14px; margin-bottom: 14px;
+}
+.meet-dday-title { font-family: 'Gaegu', cursive; font-size: 0.98rem; color: #E9A800; margin-bottom: 10px; }
+.meet-dday-row { display: flex; gap: 8px; align-items: center; }
+.meet-dday-row input, .dday-form input {
+  flex: 1; border: 1.5px solid #e8dce6; border-radius: 10px; padding: 7px 10px;
+  font-family: 'Nanum Gothic', sans-serif; font-size: 0.88rem; color: #555; background: white;
+}
+.btn-meet-set {
+  padding: 8px 14px; background: #FFD54F; color: #5D4037; border: none;
+  border-radius: 10px; font-family: 'Nanum Gothic', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+}
+.dday-form {
+  background: white; border: 1.5px solid var(--song-light); border-radius: 16px;
+  padding: 14px; margin-bottom: 14px;
+}
+.dday-form input { width: 100%; margin-bottom: 8px; display: block; }
+.dday-form-row { display: flex; gap: 8px; }
+.dday-form-row input { margin-bottom: 0; }
+.btn-dday-add {
+  padding: 8px 16px; background: var(--song); color: white; border: none;
+  border-radius: 10px; font-family: 'Nanum Gothic', sans-serif; font-size: 0.88rem; cursor: pointer; font-weight: 700; white-space: nowrap;
+}
+.dday-item {
+  background: white; border: 1.5px solid var(--song-light); border-radius: 14px;
+  padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;
+}
+
+/* bucket */
+.bucket-add { display: flex; gap: 8px; margin-bottom: 12px; }
+.bucket-add input {
+  flex: 1; border: 1.5px solid var(--song-light); border-radius: 10px;
+  padding: 8px 10px; font-family: 'Nanum Gothic', sans-serif; font-size: 0.88rem; background: white; color: #555;
+}
+.bucket-add button {
+  padding: 8px 14px; background: var(--song); color: white; border: none;
+  border-radius: 10px; font-family: 'Nanum Gothic', sans-serif; font-size: 0.88rem; cursor: pointer; font-weight: 700;
+}
+.bucket-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border-radius: 12px; border: 1.5px solid #f5e6ef; background: white; margin-bottom: 8px;
+}
+.bucket-check {
+  width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--song);
+  background: white; cursor: pointer; display: flex; align-items: center;
+  justify-content: center; font-size: 0.75rem; flex-shrink: 0; transition: all 0.2s;
+}
+.bucket-check.checked { background: var(--song); border-color: var(--song); color: white; }
+.bucket-text { flex: 1; font-size: 0.88rem; color: #555; }
+.bucket-text.done { text-decoration: line-through; color: #ccc; }
+.bucket-del { background: none; border: none; color: #ddd; cursor: pointer; font-size: 0.88rem; padding: 0 4px; }
+.bucket-del:hover { color: #e55; }
+.empty-bucket { text-align: center; color: #d0c8cc; padding: 2.5rem 0; font-size: 0.85rem; }
+
+/* album */
+.album-upload {
+  background: white; border: 2px dashed var(--song-light); border-radius: 16px;
+  padding: 20px; text-align: center; margin-bottom: 16px; cursor: pointer; transition: all 0.2s;
+}
+.album-upload:hover { background: var(--song-pale); }
+.album-upload input { display: none; }
+.album-upload label { font-family: 'Gaegu', cursive; font-size: 0.98rem; color: var(--song-deep); cursor: pointer; display: block; }
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.album-card {
+  border-radius: 16px; border: 1.5px solid #f5e6ef; background: white;
+  overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+.album-img { width: 100%; aspect-ratio: 1; object-fit: cover; cursor: pointer; display: block; }
+.album-footer { padding: 8px 10px; }
+.album-who { font-size: 0.7rem; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; }
+.album-who.woong { color: var(--woong-deep); }
+.album-who.song  { color: var(--song-deep); }
+.album-comments { margin-top: 4px; }
+.album-comment { font-size: 0.76rem; color: #777; padding: 3px 0; border-bottom: 1px solid #f5f0f3; line-height: 1.4; }
+.album-comment b { font-weight: 700; }
+.album-comment b.woong { color: var(--woong-deep); }
+.album-comment b.song  { color: var(--song-deep); }
+.album-comment-row { display: flex; gap: 6px; margin-top: 6px; }
+.album-comment-row input {
+  flex: 1; border: 1.5px solid var(--song-light); border-radius: 8px;
+  padding: 5px 8px; font-family: 'Nanum Gothic', sans-serif; font-size: 0.76rem; color: #555; background: white;
+}
+.album-comment-row button {
+  padding: 5px 10px; border: none; border-radius: 8px;
+  font-family: 'Nanum Gothic', sans-serif; font-size: 0.76rem;
+  font-weight: 700; cursor: pointer; background: var(--song); color: white;
+}
+.album-del { background: none; border: none; color: #ddd; cursor: pointer; font-size: 0.78rem; }
+.album-del:hover { color: #e55; }
+.empty-album { text-align: center; color: #d0c8cc; padding: 3rem 0; font-size: 0.85rem; }
+
+/* weather */
+.weather-card {
+  background: white; border-radius: 22px; border: 2px solid var(--woong-light);
+  padding: 1.25rem; box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+  max-width: 620px; margin: 0 auto;
+}
+.weather-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.weather-title { font-family: 'Gaegu', cursive; font-size: 1.25rem; color: var(--woong-deep); }
+.weather-place { font-size: 0.76rem; color: #c0aab5; margin-top: 3px; }
+.weather-refresh {
+  border: 1.5px solid var(--woong-light); background: var(--woong-pale); color: var(--woong-deep);
+  border-radius: 12px; padding: 7px 11px; cursor: pointer; font-family: 'Nanum Gothic', sans-serif;
+  font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+}
+.weather-loading { text-align: center; color: #b0a0aa; padding: 2rem 0; font-size: 0.9rem; }
+.weather-main {
+  display: flex; align-items: center; gap: 16px; padding: 16px;
+  border-radius: 18px; background: linear-gradient(135deg, var(--woong-pale), var(--song-pale));
+  margin-bottom: 12px;
+}
+.weather-icon { font-size: 3rem; line-height: 1; }
+.weather-temp { font-size: 2.1rem; font-weight: 800; color: var(--woong-deep); line-height: 1.1; }
+.weather-desc { font-size: 0.9rem; color: #777; margin-top: 3px; }
+.weather-info-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+.weather-info { border: 1.5px solid #f1e6ee; border-radius: 14px; padding: 10px 6px; text-align: center; background: #fffdfd; }
+.weather-info span { display: block; font-size: 0.7rem; color: #c0aab5; margin-bottom: 4px; }
+.weather-info b { font-size: 0.86rem; color: #555; }
+.weather-message { border-radius: 16px; background: #FFFDE7; border: 1.5px solid #FFE082; padding: 12px; font-size: 0.88rem; color: #8a6d00; line-height: 1.6; text-align: center; white-space: pre-line; }
+.weather-time { margin-top: 8px; text-align: center; font-size: 0.72rem; color: #c0aab5; }
+@media (max-width: 600px) { .weather-info-grid { grid-template-columns: repeat(2, 1fr); } }
+
+@media (max-width: 600px) {
+  .columns { grid-template-columns: 1fr; }
+  .album-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-wrap">
+  <div class="bg-gradient"></div>
+  <div id="stars-bg"></div>
+</div>
+
+<div class="app">
+  <div class="header">
+    <div class="header-stars">
+      <span class="h-star" style="font-size:1.8rem">⭐</span>
+      <span class="h-star" style="font-size:1.1rem">✦</span>
+      <span class="h-star" style="font-size:1.8rem">⭐</span>
+    </div>
+    <h1>웅송즈 교환일기</h1>
+    <div class="header-sub">웅송이들중 자기가 누군지 고르세요!</div>
+    <div class="role-bar">
+      <button class="role-btn woong" onclick="setRole('woong')">🩵 웅이</button>
+      <button class="role-btn song"  onclick="setRole('song')">🩷 송이</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="setTab('diary')">📓 교환일기</button>
+    <button class="tab-btn" onclick="setTab('dday')">📅 D-day</button>
+    <button class="tab-btn" onclick="setTab('bucket')">🗺️ 버킷리스트</button>
+    <button class="tab-btn" onclick="setTab('weather')">☁️ 오늘의 날씨</button>
+    <button class="tab-btn" onclick="setTab('cal')">🗓️ 달력</button>
+    <button class="tab-btn" onclick="setTab('travel')">✈️ 여행지</button>
+  </div>
+
+  <!-- DIARY -->
+  <div id="tab-diary">
+    <div id="dday-bar" class="dday-bar"></div>
+    <div id="meet-diary-area"></div>
+    <div class="columns">
+      <div class="col woong-col">
+        <div class="col-header">
+          <span class="col-title">🩵 웅이의 일기</span>
+          <span class="col-badge" id="woong-badge">0개</span>
+        </div>
+        <div id="woong-entries"></div>
+        <div id="woong-write-area"></div>
+        <div class="section-line">오늘의 하늘 ☁️</div>
+        <div class="locked-entry" style="border-style:solid;">☁️ 날씨는 위쪽 <b>오늘의 날씨</b> 탭에서 확인하기</div>
+        <div class="secret-section">
+          <div class="secret-title">🤫 비밀이야기</div>
+          <div id="woong-secret-content"></div>
+        </div>
+      </div>
+      <div class="col song-col">
+        <div class="col-header">
+          <span class="col-title">🩷 송이의 일기</span>
+          <span class="col-badge" id="song-badge">0개</span>
+        </div>
+        <div id="song-entries"></div>
+        <div id="song-write-area"></div>
+        <div class="section-line">오늘의 하늘 ☁️</div>
+        <div class="locked-entry" style="border-style:solid;">☁️ 날씨는 위쪽 <b>오늘의 날씨</b> 탭에서 확인하기</div>
+        <div class="secret-section">
+          <div class="secret-title">🤫 비밀이야기</div>
+          <div id="song-secret-content"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DDAY -->
+  <div id="tab-dday" style="display:none">
+    <div class="meet-dday-section">
+      <div class="meet-dday-title">🌟 웅송 만남 D-day</div>
+      <div class="meet-dday-row">
+        <input type="date" id="meet-date-input">
+        <button class="btn-meet-set" onclick="setMeetDate()">설정</button>
+      </div>
+      <div id="meet-dday-display" style="margin-top:8px;font-size:0.82rem;color:#E9A800;"></div>
+    </div>
+    <div class="dday-form">
+      <input type="text" id="dday-name" placeholder="D-day 이름">
+      <div class="dday-form-row">
+        <input type="date" id="dday-date">
+        <button class="btn-dday-add" onclick="addDday()">추가 ✨</button>
+      </div>
+    </div>
+    <div id="dday-list"></div>
+  </div>
+
+  <!-- BUCKET -->
+  <div id="tab-bucket" style="display:none">
+    <div class="bucket-add">
+      <input type="text" id="bucket-input" placeholder="같이 하고싶은 거 추가하기 🌟" onkeydown="if(event.key==='Enter')addBucket()">
+      <button onclick="addBucket()">추가</button>
+    </div>
+    <div id="bucket-list"></div>
+  </div>
+
+  <!-- WEATHER -->
+  <div id="tab-weather" style="display:none">
+    <div class="weather-card">
+      <div class="weather-top">
+        <div>
+          <div class="weather-title">☁️ 오늘 웅송이 하늘</div>
+          <div class="weather-place">인천 기준 · 사이트 들어올 때마다 갱신</div>
+        </div>
+        <button class="weather-refresh" onclick="fetchWeather()">새로고침</button>
+      </div>
+
+      <div id="weather-loading" class="weather-loading">날씨 불러오는 중... 🌤️</div>
+      <div id="weather-content" style="display:none">
+        <div class="weather-main">
+          <div class="weather-icon" id="weather-icon">☁️</div>
+          <div>
+            <div class="weather-temp" id="weather-temp">--°</div>
+            <div class="weather-desc" id="weather-desc">날씨 확인 중</div>
+          </div>
+        </div>
+
+        <div class="weather-info-grid">
+          <div class="weather-info"><span>체감</span><b id="weather-feels">--°</b></div>
+          <div class="weather-info"><span>습도</span><b id="weather-humidity">--%</b></div>
+          <div class="weather-info"><span>바람</span><b id="weather-wind">-- km/h</b></div>
+          <div class="weather-info"><span>강수</span><b id="weather-rain">-- mm</b></div>
+        </div>
+
+        <div class="weather-message" id="weather-message">
+          하늘이 예쁜 날이에요 🌤️
+웅송즈 만나서 산책하기 좋은 날
+        </div>
+        <div class="weather-time" id="weather-time"></div>
+      </div>
+    </div>
+  </div>
+  <!-- TRAVEL -->
+  <div id="tab-travel" style="display:none">
+    <div style="background:white;border-radius:20px;border:2px solid var(--song-light);padding:1.2rem;box-shadow:0 3px 16px rgba(0,0,0,0.05);margin-bottom:14px;">
+      <div style="font-family:'Gaegu',cursive;font-size:1.15rem;color:var(--song-deep);margin-bottom:6px;">✈️ 웅송즈 여행 기록 쌓기</div>
+      <div style="font-size:0.8rem;color:#c0aab5;line-height:1.6;margin-bottom:12px;">지도 대신 여행지가 하나씩 카드로 쌓여요. 여행마다 웅이·송이 코멘트를 따로 남길 수 있어요 💌</div>
+      <input type="text" id="travel-name" placeholder="여행지 이름 (예: 제주도, 교토, 인천 바다)" style="width:100%;border:1.5px solid #e8dce6;border-radius:10px;padding:8px 10px;font-family:'Nanum Gothic',sans-serif;font-size:0.88rem;color:#555;background:white;margin-bottom:8px;">
+      <div style="display:flex;gap:8px;margin-bottom:8px;">
+        <input type="date" id="travel-date" style="flex:1;border:1.5px solid #e8dce6;border-radius:10px;padding:8px 10px;font-family:'Nanum Gothic',sans-serif;font-size:0.88rem;color:#555;background:white;">
+        <select id="travel-type" style="border:1.5px solid #e8dce6;border-radius:10px;padding:8px 10px;font-family:'Nanum Gothic',sans-serif;font-size:0.88rem;color:#555;background:white;">
+          <option value="domestic">🇰🇷 국내</option>
+          <option value="abroad">✈️ 해외</option>
+        </select>
+      </div>
+      <input type="text" id="travel-memo" placeholder="여행 한 줄 메모 (예: 첫 바다 여행 🥹)" style="width:100%;border:1.5px solid #e8dce6;border-radius:10px;padding:8px 10px;font-family:'Nanum Gothic',sans-serif;font-size:0.88rem;color:#555;background:white;margin-bottom:8px;">
+      <button onclick="addTravel()" style="width:100%;padding:9px;border-radius:10px;border:none;font-family:'Nanum Gothic',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;background:var(--song);color:white;">여행 기록 쌓기 ✨</button>
+    </div>
+
+    <div id="travel-list"></div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div id="tab-cal" style="display:none">
+    <div style="background:white;border-radius:20px;border:2px solid var(--song-light);padding:1.2rem;box-shadow:0 3px 16px rgba(0,0,0,0.05);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+        <button onclick="calPrev()" style="background:none;border:1.5px solid #e8dce6;border-radius:10px;padding:5px 12px;cursor:pointer;font-size:1rem;color:#b0a0aa;">‹</button>
+        <div id="cal-title" style="font-family:'Gaegu',cursive;font-size:1.2rem;color:var(--song-deep);"></div>
+        <button onclick="calNext()" style="background:none;border:1.5px solid #e8dce6;border-radius:10px;padding:5px 12px;cursor:pointer;font-size:1rem;color:#b0a0aa;">›</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px;">
+        <div style="text-align:center;font-size:0.72rem;color:#e55;padding:4px;">일</div>
+        <div style="text-align:center;font-size:0.72rem;color:#b0a0aa;padding:4px;">월</div>
+        <div style="text-align:center;font-size:0.72rem;color:#b0a0aa;padding:4px;">화</div>
+        <div style="text-align:center;font-size:0.72rem;color:#b0a0aa;padding:4px;">수</div>
+        <div style="text-align:center;font-size:0.72rem;color:#b0a0aa;padding:4px;">목</div>
+        <div style="text-align:center;font-size:0.72rem;color:#b0a0aa;padding:4px;">금</div>
+        <div style="text-align:center;font-size:0.72rem;color:#5b9bd5;padding:4px;">토</div>
+      </div>
+      <div id="cal-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;"></div>
+    </div>
+    <!-- memo modal -->
+    <div id="cal-memo-modal" style="display:none;margin-top:14px;background:white;border-radius:16px;border:2px solid var(--song-light);padding:14px;box-shadow:0 3px 16px rgba(0,0,0,0.08);">
+      <div id="cal-memo-date" style="font-family:'Gaegu',cursive;font-size:1rem;color:var(--song-deep);margin-bottom:10px;"></div>
+      <textarea id="cal-memo-text" style="width:100%;border:1.5px solid #e8dce6;border-radius:10px;padding:8px;font-family:'Nanum Gothic',sans-serif;font-size:0.88rem;background:white;color:#555;resize:none;min-height:80px;" placeholder="이 날 특별한 거 있어? 메모 남겨봐 🌟"></textarea>
+      <div id="cal-memo-saved" style="font-size:0.82rem;color:#888;line-height:1.6;margin-top:6px;padding:8px;background:#f9f5f7;border-radius:8px;display:none;"></div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button onclick="saveCalMemo()" style="flex:1;padding:8px;border-radius:10px;border:none;font-family:'Nanum Gothic',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;background:var(--song);color:white;">저장</button>
+        <button onclick="deleteCalMemo()" id="cal-del-btn" style="padding:8px 14px;border-radius:10px;border:1.5px solid #ffd0d0;background:white;font-family:'Nanum Gothic',sans-serif;font-size:0.88rem;cursor:pointer;color:#e55;display:none;">삭제</button>
+        <button onclick="closeCalMemo()" style="padding:8px 14px;border-radius:10px;border:1.5px solid #e8dce6;background:white;font-family:'Nanum Gothic',sans-serif;font-size:0.88rem;cursor:pointer;color:#b0a0aa;">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY = 'wungsong_v4';
+let db = {
+  woong: { entries: [], secret: null, secretClosed: false, photos: [] },
+  song:  { entries: [], secret: null, secretClosed: false, photos: [] },
+  ddays: [], meetDate: null, buckets: [], meetDiary: {}, album: [], calMemos: {}, travels: []
+};
+let role = null;
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let calSelectedDate = null;
+let formOpen = { woong: false, song: false };
+let secretOpen = { woong: false, song: false };
+let curTab = 'diary';
+
+const BIN_ID = '6a26c5b9da38895dfe9a1452';
+const API_KEY = '$2a$10$DFNPFg0aDULV/A.JqWuJGuWP6SAuaBNfn5FP.OYe8sxtNSkxUrRuW';
+const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+
+async function save() {
+  try {
+    await fetch(API_URL, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'X-Master-Key': API_KEY },
+      body: JSON.stringify(db)
+    });
+  } catch(e) { console.error('save error', e); }
+}
+
+async function load() {
+  try {
+    const res = await fetch(API_URL + '/latest', {
+      headers: { 'X-Master-Key': API_KEY }
+    });
+    const json = await res.json();
+    if(json.record) {
+      Object.keys(json.record).forEach(k => db[k] = json.record[k]);
+    }
+  } catch(e) { console.error('load error', e); }
+  render();
+}
+
+function setRole(r) {
+  role = r;
+  document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.role-btn.'+r).classList.add('active');
+  render();
+}
+
+function setTab(t) {
+  curTab = t;
+  const TABS = ['diary','dday','bucket','weather','cal','travel'];
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active', TABS[i]===t));
+  TABS.forEach(tab=>{ const el=document.getElementById('tab-'+tab); if(el) el.style.display=tab===t?'':'none'; });
+  if(t==='dday')   renderDday();
+  if(t==='bucket') renderBucket();
+  if(t==='weather') fetchWeather();
+  if(t==='cal')    renderCal();
+  if(t==='travel') renderTravel();
+}
+
+function render() {
+  renderCol('woong'); renderCol('song');
+  renderDdayBar(); renderMeetDiary();
+  if(curTab==='dday')   renderDday();
+  if(curTab==='bucket') renderBucket();
+  if(curTab==='weather') fetchWeather();
+  if(curTab==='travel') renderTravel();
+}
+
+
+/* ── DIARY ── */
+function renderCol(who) {
+  const other = who==='woong'?'song':'woong';
+  const myE = db[who].entries; const unlocked = db[other].entries.length;
+  const isMe = role===who;
+  document.getElementById(who+'-badge').textContent = myE.length+'개';
+  const eDiv = document.getElementById(who+'-entries');
+  eDiv.innerHTML = '';
+  if(myE.length===0 && !isMe) eDiv.innerHTML='<div class="locked-entry">🔒 아직 일기가 없어요</div>';
+  myE.forEach((e,i)=>{
+    const div = document.createElement('div');
+    if(!isMe && i>=unlocked) {
+      div.className='locked-entry'; div.textContent='🔒 일기를 써야 열려요';
+    } else {
+      div.className='diary-entry';
+      div.innerHTML=`
+        <div class="entry-top">
+          <span class="entry-date">${e.date}</span>
+          ${e.mood?`<span class="entry-mood-badge">${e.mood}</span>`:''}
+        </div>
+        <div class="entry-text">${e.text}</div>
+        ${e.praise?`<div class="entry-praise">💬 ${e.praise}</div>`:''}
+        ${who==='woong' && e.quote?`<div class="entry-praise">✨ 오늘의 똥감성: ${e.quote}</div>`:''}
+        ${isMe?`<div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px;">
+          <button onclick="editEntry('${who}',${i})" style="background:white;border:1.5px solid #e8dce6;border-radius:8px;font-size:0.75rem;color:#b0a0aa;cursor:pointer;padding:4px 9px;">수정</button>
+          <button onclick="deleteEntry('${who}',${i})" style="background:white;border:1.5px solid #ffd0d0;border-radius:8px;font-size:0.75rem;color:#e55;cursor:pointer;padding:4px 9px;">삭제</button>
+        </div>`:''}`;
+    }
+    eDiv.appendChild(div);
+  });
+  const wa = document.getElementById(who+'-write-area');
+  wa.innerHTML = '';
+  if(isMe) {
+    if(formOpen[who]) {
+      wa.innerHTML=`<div class="write-form">
+        <span class="form-label">오늘 기분 (이모티콘을 아래 빈칸에 넣어!)</span>
+        <input type="text" id="${who}-mood-inp" placeholder="" maxlength="2" style="width:64px;font-size:1.4rem;text-align:center;border:1.5px solid #e8dce6;border-radius:10px;padding:6px;background:white;cursor:pointer;">
+        <span class="form-label">오늘 일기</span>
+        <textarea id="${who}-text" placeholder="오늘 어땠어?"></textarea>
+        <span class="form-label">${other==='woong'?'웅이':'송이'}한테 하고싶은 말 한 마디</span>
+        <input type="text" id="${who}-praise" placeholder="하고싶은 말...">
+        ${who==='woong'?`<span class="form-label">✨ 오늘의 똥감성 글귀</span>
+        <input type="text" id="woong-quote-inp" placeholder="웅님의 감성을 존중합니다 - 송이 -">` : ''}
+        <div class="form-actions">
+          <button class="btn-save" onclick="saveEntry('${who}')">웅송 일기장에 저장</button>
+          <button class="btn-cancel" onclick="closeForm('${who}')">취소</button>
+        </div></div>`;
+    } else {
+      const now2 = new Date();
+      const todayStr2 = now2.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+      const wroteToday = db[who].entries.some(e=>e.date===todayStr2);
+      wa.innerHTML = wroteToday
+        ? `<div style="text-align:center;font-size:0.82rem;color:#c0aab5;padding:10px;border:1.5px dashed #e8dce6;border-radius:12px;">오늘 일기는 썼어 🌟<br>내일 또 써줘!</div>`
+        : `<button class="write-btn" onclick="openForm('${who}')">✏️ 일기 쓰기</button>`;
+    }
+    const addBtn = document.getElementById(who+'-add-photo-btn'); if(addBtn) addBtn.style.display='flex';
+  } else {
+    const addBtn = document.getElementById(who+'-add-photo-btn'); if(addBtn) addBtn.style.display='none';
+  }
+  if(document.getElementById(who+'-photos')) renderPhotos(who, isMe);
+  renderSecret(who, isMe);
+}
+
+let editingEntry = { who: null, idx: null };
+
+async function deleteEntry(who, idx) {
+  db[who].entries.splice(idx, 1);
+  await save(); render();
+}
+
+function editEntry(who, idx) {
+  editingEntry = { who, idx };
+  const e = db[who].entries[idx];
+  const other = who==='woong'?'song':'woong';
+  const eDiv = document.getElementById(who+'-entries');
+  const cards = eDiv.querySelectorAll('.diary-entry');
+  if(!cards[idx]) return;
+  cards[idx].innerHTML=`
+    <div class="write-form" style="border:none;padding:0;background:transparent;">
+      <span class="form-label">오늘 기분</span>
+      <input type="text" id="edit-mood-inp" value="${e.mood||''}" placeholder="" maxlength="2" style="width:64px;font-size:1.4rem;text-align:center;border:1.5px solid #e8dce6;border-radius:10px;padding:6px;background:white;cursor:pointer;">
+      <span class="form-label">오늘 일기</span>
+      <textarea id="edit-text" style="width:100%;border:1.5px solid #e8dce6;border-radius:10px;padding:8px;font-family:'Nanum Gothic',sans-serif;font-size:0.88rem;background:white;color:#555;resize:none;min-height:80px;">${e.text}</textarea>
+      <span class="form-label">${other==='woong'?'웅이':'송이'}한테 하고싶은 말</span>
+      <input type="text" id="edit-praise" value="${e.praise||''}" style="width:100%;border:1.5px solid #e8dce6;border-radius:10px;padding:8px;font-family:'Nanum Gothic',sans-serif;font-size:0.88rem;background:white;color:#555;margin-top:6px;">
+      ${who==='woong'?`<span class="form-label">✨ 오늘의 똥감성 글귀</span>
+      <input type="text" id="edit-quote" value="${e.quote||''}" style="width:100%;border:1.5px solid #e8dce6;border-radius:10px;padding:8px;font-family:'Nanum Gothic',sans-serif;font-size:0.88rem;background:white;color:#555;margin-top:6px;">`:''}
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button onclick="saveEditEntry('${who}',${idx})" style="flex:1;padding:8px;border-radius:10px;border:none;font-family:'Nanum Gothic',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;background:var(--${who});color:white;">저장</button>
+        <button onclick="render()" style="padding:8px 14px;border-radius:10px;border:1.5px solid #e8dce6;background:white;font-family:'Nanum Gothic',sans-serif;font-size:0.88rem;cursor:pointer;color:#b0a0aa;">취소</button>
+      </div>
+    </div>`;
+}
+
+
+async function saveEditEntry(who, idx) {
+  const text = document.getElementById('edit-text').value.trim(); if(!text) return;
+  const praise = document.getElementById('edit-praise').value.trim();
+  const moodInp = document.getElementById('edit-mood-inp'); const mood = moodInp ? moodInp.value.trim() : db[who].entries[idx].mood;
+  const quoteInp = document.getElementById('edit-quote'); const quote = quoteInp ? quoteInp.value.trim() : db[who].entries[idx].quote;
+  db[who].entries[idx] = { ...db[who].entries[idx], text, praise, mood, quote };
+  await save(); render();
+}
+
+
+function openForm(who)  { formOpen[who]=true;  renderCol(who); }
+function closeForm(who) { formOpen[who]=false; renderCol(who); }
+async function saveEntry(who) {
+  const text = document.getElementById(who+'-text').value.trim(); if(!text) return;
+  const now = new Date();
+  const todayStr = now.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+  // 하루 한 개 제한
+  const alreadyToday = db[who].entries.some(e => e.date === todayStr);
+  if(alreadyToday) { alert('오늘 일기는 이미 썼어! 내일 또 써줘 🌟'); return; }
+  const praise = document.getElementById(who+'-praise').value.trim();
+  const mood = document.getElementById(who+'-mood-inp').value.trim();
+  const quote = who==='woong' ? (document.getElementById('woong-quote-inp')||{value:''}).value.trim() : '';
+  db[who].entries.push({text,praise,mood,quote,date:todayStr});
+  formOpen[who]=false; await save(); render();
+}
+
+/* ── PHOTOS (diary inline) ── */
+function renderPhotos(who, isMe) {
+  const grid = document.getElementById(who+'-photos');
+  grid.querySelectorAll('img').forEach(i=>i.remove());
+  (db[who].photos||[]).forEach(src=>{
+    const img=document.createElement('img'); img.src=src; img.className='photo-thumb-small';
+    grid.insertBefore(img, grid.firstChild);
+  });
+}
+function triggerPhoto(who) { document.getElementById(who+'-photo-input').click(); }
+function addPhoto(who, input) {
+  const file=input.files[0]; if(!file) return;
+  const r=new FileReader();
+  r.onload=async e=>{ if(!db[who].photos)db[who].photos=[]; db[who].photos.push(e.target.result); await save(); renderPhotos(who,true); };
+  r.readAsDataURL(file); input.value='';
+}
+
+/* ── SECRET ── */
+function renderSecret(who, isMe) {
+  const div=document.getElementById(who+'-secret-content'); div.innerHTML='';
+  const s=db[who];
+  // 예전 버전의 '영원히 봉인' 상태가 남아있어도 더 이상 사용하지 않음
+  if(s.secret!==null){
+    const opened = secretOpen[who];
+    div.innerHTML = opened
+      ? `<div class="secret-open-text">${s.secret}</div>
+         <button class="secret-toggle-btn" onclick="toggleSecret('${who}')">다시 숨기기 🤫</button>`
+      : `<div class="secret-guide">여기는 혼자 있을 때 보세요 🤫</div>
+         <button class="secret-toggle-btn" onclick="toggleSecret('${who}')">비밀이야기 보기</button>`;
+    return;
+  }
+  if(isMe){
+    div.innerHTML=`<div style="font-size:0.76rem;color:#b0a0aa;margin-top:6px;margin-bottom:4px;">비밀이야기는 저장 후 버튼을 누르면 볼 수 있어요</div>
+      <textarea class="secret-textarea" id="${who}-secret-input" placeholder="비밀이야기를 적어봐..."></textarea>
+      <button class="btn-save" style="width:100%;margin-top:6px" onclick="saveSecret('${who}')">저장</button>`;
+  } else {
+    div.innerHTML='<div class="secret-locked-msg">🔒 아직 비밀이야기 없어요</div>';
+  }
+}
+function toggleSecret(who){ secretOpen[who]=!secretOpen[who]; renderSecret(who,role===who); }
+async function saveSecret(who){
+  const v=document.getElementById(who+'-secret-input').value.trim(); if(!v)return;
+  db[who].secret=v; db[who].secretClosed=false; secretOpen[who]=false;
+  await save(); renderSecret(who,true);
+}
+
+/* ── D-DAY ── */
+function getDiff(d){ const t=new Date(); t.setHours(0,0,0,0); const dd=new Date(d); dd.setHours(0,0,0,0); return Math.round((dd-t)/86400000); }
+function renderDdayBar(){
+  const bar=document.getElementById('dday-bar');
+  if(!db.meetDate&&db.ddays.length===0){ bar.innerHTML=''; return; }
+  let h='';
+  if(db.meetDate){ const d=getDiff(db.meetDate); const l=d===0?'오늘!':d>0?`D-${d}`:`D+${Math.abs(d)}`; h+=`<div class="dday-card meet"><div class="dday-num">${l}</div><div class="dday-label">🌟 웅송 만남</div></div>`; }
+  db.ddays.forEach(dd=>{ const d=getDiff(dd.date); const l=d===0?'🎉오늘!':d>0?`D-${d}`:`D+${Math.abs(d)}`; h+=`<div class="dday-card normal"><div class="dday-num">${l}</div><div class="dday-label">${dd.name}</div></div>`; });
+  bar.innerHTML=h;
+}
+function renderDday(){
+  const inp=document.getElementById('meet-date-input'); if(db.meetDate&&inp) inp.value=db.meetDate;
+  const disp=document.getElementById('meet-dday-display');
+  if(db.meetDate){ const d=getDiff(db.meetDate); disp.textContent=d===0?'🌟 오늘이야!! 특별 일기 칸이 열렸어!':d>0?`만나기까지 ${d}일 남았어 💕`:`만난 지 ${Math.abs(d)}일 됐어 🥹`; }
+  const list=document.getElementById('dday-list'); if(!list) return; list.innerHTML='';
+  db.ddays.forEach((dd,i)=>{
+    const d=getDiff(dd.date); const l=d===0?'🎉 오늘!':d>0?`D-${d}`:`D+${Math.abs(d)}`;
+    const div=document.createElement('div'); div.className='dday-item';
+    div.innerHTML=`
+      <div id="dday-view-${i}" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+        <div><div style="font-weight:700;color:var(--song-deep);font-size:0.88rem;">${dd.name}</div><div style="font-size:0.72rem;color:#c0aab5;margin-top:2px;">${dd.date}</div></div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="font-size:1.25rem;font-weight:800;color:var(--song-deep);">${l}</span>
+          <button onclick="editDday(${i})" style="background:none;border:1px solid #e8dce6;border-radius:6px;font-size:0.72rem;color:#b0a0aa;cursor:pointer;padding:2px 7px;">수정</button>
+          <button onclick="deleteDday(${i})" style="background:none;border:1px solid #ffd0d0;border-radius:6px;font-size:0.72rem;color:#e55;cursor:pointer;padding:2px 7px;">삭제</button>
+        </div>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+async function setMeetDate(){ const v=document.getElementById('meet-date-input').value; if(!v)return; db.meetDate=v; await save(); render(); }
+async function addDday(){ const n=document.getElementById('dday-name').value.trim(); const d=document.getElementById('dday-date').value; if(!n||!d)return; db.ddays.push({name:n,date:d}); document.getElementById('dday-name').value=''; document.getElementById('dday-date').value=''; await save(); render(); }
+async function deleteDday(i){ db.ddays.splice(i,1); await save(); render(); }
+
+function editDday(i) {
+  const dd = db.ddays[i];
+  const view = document.getElementById('dday-view-'+i); if(!view) return;
+  view.innerHTML=`
+    <div style="width:100%;">
+      <input type="text" id="ed-name-${i}" value="${dd.name}" style="width:100%;border:1.5px solid #e8dce6;border-radius:8px;padding:5px 8px;font-family:'Nanum Gothic',sans-serif;font-size:0.85rem;color:#555;margin-bottom:6px;">
+      <div style="display:flex;gap:6px;">
+        <input type="date" id="ed-date-${i}" value="${dd.date}" style="flex:1;border:1.5px solid #e8dce6;border-radius:8px;padding:5px 8px;font-family:'Nanum Gothic',sans-serif;font-size:0.85rem;color:#555;">
+        <button onclick="saveEditDday(${i})" style="padding:5px 12px;border-radius:8px;border:none;font-family:'Nanum Gothic',sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;background:var(--song);color:white;">저장</button>
+        <button onclick="renderDday()" style="padding:5px 10px;border-radius:8px;border:1.5px solid #e8dce6;background:white;font-family:'Nanum Gothic',sans-serif;font-size:0.82rem;cursor:pointer;color:#b0a0aa;">취소</button>
+      </div>
+    </div>`;
+}
+
+async function saveEditDday(i) {
+  const name = document.getElementById('ed-name-'+i).value.trim();
+  const date = document.getElementById('ed-date-'+i).value;
+  if(!name||!date) return;
+  db.ddays[i] = { name, date };
+  await save(); render();
+}
+
+/* ── MEET DIARY ── */
+function renderMeetDiary(){
+  const area=document.getElementById('meet-diary-area');
+  if(!db.meetDate||getDiff(db.meetDate)!==0||!role){ area.innerHTML=''; return; }
+  const key=db.meetDate; const entry=db.meetDiary[key]||[];
+  const prompts=['오늘 제일 재미있었던 썰 😂','오늘 뭐 먹었어? 🍽️','오늘 베스트 순간 💕'];
+  let h=`<div class="meet-diary"><div class="meet-diary-title">🌟 오늘 웅송 만남 특별 일기!</div>`;
+  prompts.forEach((p,i)=>{ h+=`<div style="font-size:0.76rem;color:#E9A800;margin-bottom:3px;">${p}</div><textarea id="meet-q-${i}" placeholder="${p}">${entry[i]||''}</textarea>`; });
+  h+=`<button class="btn-meet-save" onclick="saveMeetDiary()">저장</button></div>`;
+  area.innerHTML=h;
+}
+async function saveMeetDiary(){ db.meetDiary[db.meetDate]=[0,1,2].map(i=>document.getElementById('meet-q-'+i).value.trim()); await save(); }
+
+/* ── BUCKET ── */
+function renderBucket(){
+  const list=document.getElementById('bucket-list'); if(!list) return;
+  list.innerHTML='';
+  if(db.buckets.length===0){ list.innerHTML='<div class="empty-bucket">버킷리스트가 비어있어요 🌟</div>'; return; }
+  db.buckets.forEach((b,i)=>{
+    const div=document.createElement('div'); div.className='bucket-item';
+    div.innerHTML=`
+      <div class="bucket-check${b.done?' checked':''}" onclick="toggleBucket(${i})">${b.done?'✓':''}</div>
+      <span class="bucket-text${b.done?' done':''}" id="bucket-text-${i}">${b.text}</span>
+      <div style="display:flex;gap:4px;margin-left:auto;">
+        <button onclick="editBucket(${i})" style="background:none;border:1px solid #e8dce6;border-radius:6px;font-size:0.72rem;color:#b0a0aa;cursor:pointer;padding:2px 7px;">수정</button>
+        <button class="bucket-del" onclick="deleteBucket(${i})">✕</button>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+async function addBucket(){ const inp=document.getElementById('bucket-input'); const t=inp.value.trim(); if(!t)return; db.buckets.push({text:t,done:false}); inp.value=''; await save(); renderBucket(); }
+async function toggleBucket(i){ db.buckets[i].done=!db.buckets[i].done; await save(); renderBucket(); }
+async function deleteBucket(i){ db.buckets.splice(i,1); await save(); renderBucket(); }
+
+function editBucket(i) {
+  const span = document.getElementById('bucket-text-'+i); if(!span) return;
+  const cur = db.buckets[i].text;
+  span.outerHTML=`<input type="text" id="eb-inp-${i}" value="${cur}" style="flex:1;border:1.5px solid #e8dce6;border-radius:8px;padding:5px 8px;font-family:'Nanum Gothic',sans-serif;font-size:0.85rem;color:#555;" onkeydown="if(event.key==='Enter')saveEditBucket(${i})">`;
+  const btns = document.querySelectorAll(`[onclick="editBucket(${i})"]`);
+  btns.forEach(b=>{ b.textContent='저장'; b.setAttribute('onclick', `saveEditBucket(${i})`); });
+}
+
+async function saveEditBucket(i) {
+  const inp = document.getElementById('eb-inp-'+i); if(!inp) return;
+  const text = inp.value.trim(); if(!text) return;
+  db.buckets[i].text = text;
+  await save(); renderBucket();
+}
+
+/* ── ALBUM ── */
+async function addAlbumPhoto(input){
+  if(!role){ alert('먼저 웅이 또는 송이를 선택해줘!'); return; }
+  const file=input.files[0]; if(!file) return;
+  const r=new FileReader();
+  r.onload=async e=>{ db.album.unshift({id:Date.now(),src:e.target.result,uploader:role,comments:[]}); await save(); renderAlbum(); };
+  r.readAsDataURL(file); input.value='';
+}
+async function addComment(id){
+  if(!role){ alert('먼저 웅이 또는 송이를 선택해줘!'); return; }
+  const inp=document.getElementById('cmt-'+id); const t=inp.value.trim(); if(!t) return;
+  const p=db.album.find(x=>x.id===id); if(!p) return;
+  p.comments.push({who:role,text:t}); inp.value=''; await save(); renderAlbum();
+}
+async function deleteAlbum(id){ db.album=db.album.filter(x=>x.id!==id); await save(); renderAlbum(); }
+function renderAlbum(){
+  const grid=document.getElementById('album-grid'); if(!grid) return;
+  grid.innerHTML='';
+  if(db.album.length===0){ grid.innerHTML='<div class="empty-album">아직 사진이 없어요 📷<br>첫 사진을 올려봐!</div>'; return; }
+  db.album.forEach(p=>{
+    const lbl=p.uploader==='woong'?'🩵 웅이':'🩷 송이';
+    const cmts=p.comments.map(c=>`<div class="album-comment"><b class="${c.who}">${c.who==='woong'?'웅이':'송이'}</b> ${c.text}</div>`).join('');
+    const canDel=role===p.uploader;
+    const div=document.createElement('div'); div.className='album-card';
+    div.innerHTML=`
+      <img class="album-img" src="${p.src}" onclick="window.open(this.src)">
+      <div class="album-footer">
+        <div class="album-who ${p.uploader}">${lbl}${canDel?`<button class="album-del" onclick="deleteAlbum(${p.id})">✕</button>`:''}</div>
+        <div class="album-comments">${cmts}</div>
+        ${role?`<div class="album-comment-row"><input type="text" id="cmt-${p.id}" placeholder="댓글 달기..." onkeydown="if(event.key==='Enter')addComment(${p.id})"><button onclick="addComment(${p.id})">✓</button></div>`:''}
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+
+
+
+/* ── WEATHER ── */
+const INCHEON_LAT = 37.4563;
+const INCHEON_LON = 126.7052;
+
+const WEATHER_TEXT = {
+  0: ['☀️', '맑음'],
+  1: ['🌤️', '대체로 맑음'],
+  2: ['⛅', '구름 조금'],
+  3: ['☁️', '흐림'],
+  45: ['🌫️', '안개'],
+  48: ['🌫️', '서리 안개'],
+  51: ['🌦️', '약한 이슬비'],
+  53: ['🌦️', '이슬비'],
+  55: ['🌧️', '강한 이슬비'],
+  61: ['🌧️', '약한 비'],
+  63: ['🌧️', '비'],
+  65: ['☔', '강한 비'],
+  71: ['🌨️', '약한 눈'],
+  73: ['🌨️', '눈'],
+  75: ['❄️', '강한 눈'],
+  80: ['🌦️', '약한 소나기'],
+  81: ['🌧️', '소나기'],
+  82: ['⛈️', '강한 소나기'],
+  95: ['⛈️', '천둥번개'],
+  96: ['⛈️', '우박 동반 천둥'],
+  99: ['⛈️', '강한 우박 동반 천둥']
+};
+
+function weatherMessage(code, temp, rain, humidity, wind) {
+  if(rain > 0 || [51,53,55,61,63,65,80,81,82,95,96,99].includes(code)) {
+    return '비 오는 날이에요 ☔\n웅송즈 만나서 우산 하나 같이 쓰기 좋은 날';
+  }
+  if(temp >= 28) return '더운 날이에요 ☀️\n웅송즈 만나서 시원한 거 마시기 좋은 날';
+  if(temp <= 5) return '추운 날이에요 🧣\n웅송즈 만나서 따뜻한 거 마시기 좋은 날';
+  if(wind >= 25) return '바람 부는 날이에요 🍃\n웅송즈 만나서 같이 걸으면 머리 날려도 귀여운 날';
+  if([2,3].includes(code) || humidity >= 80) return '구름 많은 날이에요 ☁️\n웅송즈 만나서 조용히 걷기 좋은 날';
+  if([0,1].includes(code)) return '하늘이 예쁜 날이에요 🌤️\n웅송즈 만나서 산책하기 좋은 날';
+  return '오늘도 웅송이 하늘 확인 완료 💕\n웅송즈 만나면 더 좋은 날';
+}
+
+async function fetchWeather() {
+  const loading = document.getElementById('weather-loading');
+  const content = document.getElementById('weather-content');
+  if(!loading || !content) return;
+  loading.style.display = '';
+  loading.textContent = '날씨 불러오는 중... 🌤️';
+  content.style.display = 'none';
+
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${INCHEON_LAT}&longitude=${INCHEON_LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,weather_code,wind_speed_10m&timezone=Asia%2FSeoul`;
+    const res = await fetch(url);
+    if(!res.ok) throw new Error('weather api error');
+    const data = await res.json();
+    const cur = data.current;
+
+    const temp = Math.round(cur.temperature_2m);
+    const feels = Math.round(cur.apparent_temperature);
+    const humidity = cur.relative_humidity_2m;
+    const wind = Math.round(cur.wind_speed_10m);
+    const rain = cur.rain ?? cur.precipitation ?? 0;
+    const code = cur.weather_code;
+    const [icon, desc] = WEATHER_TEXT[code] || ['🌈', '날씨 확인됨'];
+
+    document.getElementById('weather-icon').textContent = icon;
+    document.getElementById('weather-temp').textContent = `${temp}°C`;
+    document.getElementById('weather-desc').textContent = desc;
+    document.getElementById('weather-feels').textContent = `${feels}°C`;
+    document.getElementById('weather-humidity').textContent = `${humidity}%`;
+    document.getElementById('weather-wind').textContent = `${wind} km/h`;
+    document.getElementById('weather-rain').textContent = `${rain} mm`;
+    document.getElementById('weather-message').textContent = weatherMessage(code, temp, rain, humidity, wind);
+    document.getElementById('weather-time').textContent = `업데이트 기준: ${cur.time.replace('T', ' ')}`;
+
+    loading.style.display = 'none';
+    content.style.display = '';
+  } catch(e) {
+    loading.textContent = '날씨를 못 불러왔어요 ㅠㅠ 잠시 후 새로고침 해봐!';
+    console.error(e);
+  }
+}
+
+
+/* ── TRAVEL ── */
+function travelSafe(v) {
+  return String(v || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function travelTypeLabel(type) {
+  return type === 'abroad' ? '✈️ 해외' : '🇰🇷 국내';
+}
+
+async function addTravel() {
+  const name = document.getElementById('travel-name').value.trim();
+  const date = document.getElementById('travel-date').value;
+  const type = document.getElementById('travel-type').value;
+  const memo = document.getElementById('travel-memo').value.trim();
+  if(!name) return;
+
+  db.travels.unshift({
+    id: Date.now(),
+    name,
+    date,
+    type,
+    memo,
+    comments: { woong: '', song: '' }
+  });
+
+  document.getElementById('travel-name').value='';
+  document.getElementById('travel-date').value='';
+  document.getElementById('travel-memo').value='';
+  await save();
+  renderTravel();
+}
+
+function editTravel(id) {
+  const t = db.travels.find(x=>x.id===id); if(!t) return;
+  const view = document.getElementById('travel-view-'+id); if(!view) return;
+  view.innerHTML=`
+    <input type="text" id="et-name-${id}" value="${travelSafe(t.name)}" style="width:100%;border:1.5px solid #e8dce6;border-radius:8px;padding:6px 8px;font-family:'Nanum Gothic',sans-serif;font-size:0.85rem;color:#555;margin-bottom:5px;">
+    <div style="display:flex;gap:6px;margin-bottom:5px;">
+      <input type="date" id="et-date-${id}" value="${travelSafe(t.date||'')}" style="flex:1;border:1.5px solid #e8dce6;border-radius:8px;padding:6px 8px;font-family:'Nanum Gothic',sans-serif;font-size:0.85rem;color:#555;">
+      <select id="et-type-${id}" style="border:1.5px solid #e8dce6;border-radius:8px;padding:6px 8px;font-family:'Nanum Gothic',sans-serif;font-size:0.85rem;color:#555;background:white;">
+        <option value="domestic" ${t.type!=='abroad'?'selected':''}>🇰🇷 국내</option>
+        <option value="abroad" ${t.type==='abroad'?'selected':''}>✈️ 해외</option>
+      </select>
+    </div>
+    <input type="text" id="et-memo-${id}" value="${travelSafe(t.memo||'')}" placeholder="메모" style="width:100%;border:1.5px solid #e8dce6;border-radius:8px;padding:6px 8px;font-family:'Nanum Gothic',sans-serif;font-size:0.85rem;color:#555;margin-bottom:6px;">
+    <div style="display:flex;gap:6px;">
+      <button onclick="saveEditTravel(${id})" style="flex:1;padding:6px;border-radius:8px;border:none;font-family:'Nanum Gothic',sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;background:var(--song);color:white;">저장</button>
+      <button onclick="renderTravel()" style="padding:6px 10px;border-radius:8px;border:1.5px solid #e8dce6;background:white;font-family:'Nanum Gothic',sans-serif;font-size:0.82rem;cursor:pointer;color:#b0a0aa;">취소</button>
+    </div>`;
+}
+
+async function saveEditTravel(id) {
+  const t = db.travels.find(x=>x.id===id); if(!t) return;
+  const newName = document.getElementById('et-name-'+id).value.trim();
+  const newDate = document.getElementById('et-date-'+id).value;
+  const newType = document.getElementById('et-type-'+id).value;
+  const newMemo = document.getElementById('et-memo-'+id).value.trim();
+  if(!newName) return;
+  t.name = newName;
+  t.date = newDate;
+  t.type = newType;
+  t.memo = newMemo;
+  if(!t.comments) t.comments = { woong: '', song: '' };
+  await save();
+  renderTravel();
+}
+
+async function saveTravelComment(id, who) {
+  const t = db.travels.find(x=>x.id===id); if(!t) return;
+  if(!t.comments) t.comments = { woong: '', song: '' };
+  const input = document.getElementById(`travel-comment-${who}-${id}`);
+  if(!input) return;
+  t.comments[who] = input.value.trim();
+  await save();
+  renderTravel();
+}
+
+async function deleteTravel(id) {
+  db.travels = db.travels.filter(t=>t.id!==id);
+  await save();
+  renderTravel();
+}
+
+function renderTravelCommentBox(t, who) {
+  if(!t.comments) t.comments = { woong: '', song: '' };
+  const isWoong = who === 'woong';
+  const label = isWoong ? '🩵 웅이 코멘트' : '🩷 송이 코멘트';
+  const border = isWoong ? 'var(--woong-light)' : 'var(--song-light)';
+  const bg = isWoong ? 'var(--woong-pale)' : 'var(--song-pale)';
+  const color = isWoong ? 'var(--woong-deep)' : 'var(--song-deep)';
+  const value = t.comments[who] || '';
+  const editable = role === who;
+
+  return `
+    <div style="border:1.5px solid ${border};background:${bg};border-radius:13px;padding:10px;margin-top:8px;">
+      <div style="font-size:0.78rem;font-weight:800;color:${color};margin-bottom:6px;">${label}</div>
+      ${editable ? `
+        <textarea id="travel-comment-${who}-${t.id}" placeholder="${isWoong?'웅이':'송이'}의 여행 코멘트 남기기..." style="width:100%;border:1.5px solid ${border};border-radius:10px;padding:8px;font-family:'Nanum Gothic',sans-serif;font-size:0.82rem;color:#555;background:white;resize:none;min-height:58px;">${travelSafe(value)}</textarea>
+        <button onclick="saveTravelComment(${t.id}, '${who}')" style="width:100%;margin-top:6px;padding:7px;border-radius:9px;border:none;background:${isWoong?'var(--woong)':'var(--song)'};color:white;font-family:'Nanum Gothic',sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;">코멘트 저장</button>
+      ` : `
+        <div style="font-size:0.82rem;color:#666;line-height:1.6;white-space:pre-wrap;background:white;border-radius:10px;padding:8px;border:1px solid #f1e8ee;min-height:38px;">${value ? travelSafe(value) : '아직 코멘트가 없어요'}</div>
+      `}
+    </div>`;
+}
+
+function renderTravel() {
+  const list = document.getElementById('travel-list'); if(!list) return;
+  list.innerHTML = '';
+
+  if(!db.travels) db.travels = [];
+  db.travels.forEach(t=>{ if(!t.comments) t.comments = { woong: '', song: '' }; });
+
+  if(db.travels.length===0){
+    list.innerHTML='<div style="background:white;border-radius:18px;border:2px dashed var(--song-light);text-align:center;color:#d0c8cc;padding:2.8rem 1rem;font-size:0.88rem;line-height:1.7;">아직 여행 기록이 없어요 ✈️<br>웅송즈 첫 여행지를 하나 쌓아봐!</div>';
+    return;
+  }
+
+  const header = document.createElement('div');
+  header.style.cssText='background:#FFFDF9;border-radius:18px;border:1.5px solid var(--star-gold);padding:13px 15px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,0.04);';
+  header.innerHTML=`
+    <div style="font-family:'Gaegu',cursive;font-size:1.05rem;color:#E9A800;">🌟 웅송즈가 쌓은 여행 ${db.travels.length}개</div>
+    <div style="font-size:0.78rem;color:#b9a98b;margin-top:4px;line-height:1.5;">아래로 내려갈수록 오래된 기록이에요. 여행마다 웅이랑 송이 코멘트를 따로 남겨요.</div>`;
+  list.appendChild(header);
+
+  db.travels.forEach((t, idx)=>{
+    const card = document.createElement('div');
+    card.style.cssText='background:white;border-radius:20px;border:2px solid var(--song-light);padding:14px;margin-bottom:12px;box-shadow:0 3px 14px rgba(0,0,0,0.05);';
+    const no = String(db.travels.length - idx).padStart(2, '0');
+    card.innerHTML=`
+      <div style="display:flex;align-items:flex-start;gap:10px;">
+        <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--song-light),var(--woong-light));display:flex;align-items:center;justify-content:center;font-family:'Gaegu',cursive;font-size:1rem;color:#8a6b7a;flex-shrink:0;">${no}</div>
+        <div style="flex:1;" id="travel-view-${t.id}">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+            <span style="font-weight:800;font-size:0.96rem;color:#555;">${travelSafe(t.name)}</span>
+            <span style="font-size:0.7rem;padding:2px 8px;border-radius:12px;background:${t.type==='abroad'?'var(--woong-pale)':'var(--song-pale)'};color:${t.type==='abroad'?'var(--woong-deep)':'var(--song-deep)'};font-weight:700;">${travelTypeLabel(t.type)}</span>
+          </div>
+          ${t.date?`<div style="font-size:0.75rem;color:#c0aab5;margin-top:2px;">${travelSafe(t.date)}</div>`:''}
+          ${t.memo?`<div style="font-size:0.84rem;color:#777;line-height:1.55;margin-top:7px;padding:8px 10px;background:#faf7f9;border-radius:10px;">${travelSafe(t.memo)}</div>`:''}
+        </div>
+        <div style="display:flex;gap:4px;flex-shrink:0;">
+          <button onclick="editTravel(${t.id})" style="background:none;border:1px solid #e8dce6;border-radius:7px;font-size:0.72rem;color:#b0a0aa;cursor:pointer;padding:3px 7px;">수정</button>
+          <button onclick="deleteTravel(${t.id})" style="background:none;border:1px solid #ffd0d0;border-radius:7px;font-size:0.72rem;color:#e55;cursor:pointer;padding:3px 7px;">삭제</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+        ${renderTravelCommentBox(t, 'woong')}
+        ${renderTravelCommentBox(t, 'song')}
+      </div>
+      ${!role?`<div style="font-size:0.74rem;color:#c0aab5;text-align:center;margin-top:8px;">코멘트를 쓰려면 위에서 웅이/송이를 먼저 골라줘요</div>`:''}
+    `;
+    list.appendChild(card);
+  });
+}
+
+/* ── CALENDAR ── */
+function renderCal() {
+  const now = new Date();
+  const title = document.getElementById('cal-title');
+  title.textContent = `${calYear}년 ${calMonth+1}월`;
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+  const first = new Date(calYear, calMonth, 1).getDay();
+  const days = new Date(calYear, calMonth+1, 0).getDate();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+
+  // collect dday dates
+  const ddayDates = {};
+  if(db.meetDate) ddayDates[db.meetDate] = '🌟';
+  db.ddays.forEach(d => { ddayDates[d.date] = '💕'; });
+
+  for(let i=0;i<first;i++) { const el=document.createElement('div'); grid.appendChild(el); }
+  for(let d=1;d<=days;d++) {
+    const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday = dateStr===todayStr;
+    const hasMemo = db.calMemos && db.calMemos[dateStr];
+    const ddayMark = ddayDates[dateStr]||'';
+    const dow = new Date(calYear, calMonth, d).getDay();
+    const textColor = dow===0?'#e55':dow===6?'#5b9bd5':'#555';
+    const el = document.createElement('div');
+    el.style.cssText = `text-align:center;padding:6px 2px;border-radius:10px;cursor:pointer;position:relative;transition:all 0.15s;background:${isToday?'var(--song-pale)':hasMemo?'var(--woong-pale)':'transparent'};border:${isToday?'1.5px solid var(--song)':hasMemo?'1.5px solid var(--woong-light)':'1.5px solid transparent'};`;
+    el.innerHTML = `<div style="font-size:0.85rem;color:${textColor};font-weight:${isToday?'700':'400'};">${d}</div>${ddayMark?`<div style="font-size:0.7rem;line-height:1;">${ddayMark}</div>`:''}${hasMemo?`<div style="width:5px;height:5px;border-radius:50%;background:var(--woong-deep);margin:2px auto 0;"></div>`:''}`;
+    el.onclick = () => openCalMemo(dateStr, d);
+    grid.appendChild(el);
+  }
+}
+
+function openCalMemo(dateStr, d) {
+  calSelectedDate = dateStr;
+  const modal = document.getElementById('cal-memo-modal');
+  modal.style.display = 'block';
+  document.getElementById('cal-memo-date').textContent = `📅 ${calYear}년 ${calMonth+1}월 ${d}일`;
+  const existing = db.calMemos && db.calMemos[dateStr];
+  const textarea = document.getElementById('cal-memo-text');
+  const saved = document.getElementById('cal-memo-saved');
+  const delBtn = document.getElementById('cal-del-btn');
+  if(existing) {
+    textarea.value = existing;
+    saved.style.display = 'none';
+    delBtn.style.display = 'inline-block';
+  } else {
+    textarea.value = '';
+    saved.style.display = 'none';
+    delBtn.style.display = 'none';
+  }
+}
+
+function closeCalMemo() {
+  document.getElementById('cal-memo-modal').style.display = 'none';
+  calSelectedDate = null;
+}
+
+async function saveCalMemo() {
+  const text = document.getElementById('cal-memo-text').value.trim();
+  if(!text || !calSelectedDate) return;
+  if(!db.calMemos) db.calMemos = {};
+  db.calMemos[calSelectedDate] = text;
+  await save(); renderCal();
+  document.getElementById('cal-del-btn').style.display = 'inline-block';
+}
+
+async function deleteCalMemo() {
+  if(!calSelectedDate || !db.calMemos) return;
+  delete db.calMemos[calSelectedDate];
+  await save(); renderCal();
+  closeCalMemo();
+}
+
+function calPrev() { calMonth--; if(calMonth<0){ calMonth=11; calYear--; } renderCal(); }
+function calNext() { calMonth++; if(calMonth>11){ calMonth=0; calYear++; } renderCal(); }
+
+/* ── STARS & CLOUDS ── */
+function makeBg(){
+  const bg=document.getElementById('stars-bg');
+  const syms=['✦','✧','⋆','·','✦','✧','⋆'];
+  for(let i=0;i<22;i++){
+    const s=document.createElement('span'); s.className='star-float';
+    s.textContent=syms[i%syms.length];
+    const isWoong=Math.random()>.5;
+    s.style.cssText=`left:${Math.random()*100}%;animation-duration:${9+Math.random()*16}s;animation-delay:${-Math.random()*25}s;font-size:${0.55+Math.random()*0.7}rem;color:${isWoong?'#87CEEB':'#FFADC6'};`;
+    bg.appendChild(s);
+  }
+  for(let i=0;i<4;i++){
+    const c=document.createElement('div'); c.className='cloud';
+    const w=60+Math.random()*80; const h=w*0.4;
+    c.style.cssText=`width:${w}px;height:${h}px;top:${5+Math.random()*40}%;animation-duration:${35+Math.random()*30}s;animation-delay:${-Math.random()*50}s;`;
+    bg.appendChild(c);
+  }
+}
+
+makeBg(); load();
+</script>
+</body>
+</html>
